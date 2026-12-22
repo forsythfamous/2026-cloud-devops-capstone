@@ -1,0 +1,17 @@
+{
+  "name": "cloud-cost-estimator",
+  "version": "1.0.0",
+  "description": "Estimates the monthly cost of a cloud resource and the saving from switching it off when idle",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

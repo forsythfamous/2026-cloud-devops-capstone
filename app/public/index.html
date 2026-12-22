@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud cost estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Cloud cost estimator</h1>
+    <p>See what a resource costs per month, and what you save by switching it off when nobody uses it.</p>
+    <form id="form">
+      <label>Hourly rate <input name="rate" type="number" min="0" step="any" value="0.10" required></label>
+      <label>Hours needed per day <input name="hours" type="number" min="0" max="24" step="any" value="8" required></label>
+      <button>Estimate</button>
+    </form>
+    <p id="result" role="status"></p>
+    <footer>Version <code id="version">…</code></footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

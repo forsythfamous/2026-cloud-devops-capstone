@@ -1,0 +1,7 @@
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: #1c2733; background: #f3f6f8; }
+main { max-width: 34rem; margin: 3rem auto; padding: 2rem; background: #fff; border-radius: 8px; }
+label { display: block; margin: 1rem 0; }
+input { display: block; width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; }
+button { padding: .6rem 1.4rem; font: inherit; color: #fff; background: #0b5c8a; border: 0; border-radius: 6px; cursor: pointer; }
+#result { min-height: 1.5em; font-weight: 600; }
+footer { font-size: .85rem; color: #55636f; }
