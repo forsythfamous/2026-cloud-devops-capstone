@@ -2,6 +2,12 @@
 
 All checks were made on 24 December 2026, unless a row says otherwise.
 
+## Tools
+
+Git and Docker are installed, and the repository points to GitHub.
+
+![Terminal showing the Git and Docker versions and the GitHub remote](tool-versions.png)
+
 ## Automated tests
 
 Seven tests run on every pull request and every push to `main`. They cover the cost calculation, invalid input, the page, `/health`, `/version` and the estimate API. All seven pass.
@@ -31,6 +37,12 @@ Seven tests run on every pull request and every push to `main`. They cover the c
 | `/version` | SHA of the latest `main` run | `de48eb5` at the time of the check, same as [the run](https://github.com/forsythfamous/2026-cloud-devops-capstone/actions/runs/51658415005) | Yes |
 | Second change | Visible after automatic deployment | The note under the result appeared after [pull request 2](https://github.com/forsythfamous/2026-cloud-devops-capstone/pull/2) was merged | Yes |
 | Runtime logs | No startup errors | Three deployments reviewed. Each shows the listening message, then `Your service is live` | Yes |
+
+### Render deployments
+
+The service is live on the Free plan. The deployments shown were started by the pipeline through the deploy hook, and each lists the commit SHA it deployed.
+
+![Render events page showing the live service and its deployments](render-live.png)
 
 ## Failed and fixed check
 
