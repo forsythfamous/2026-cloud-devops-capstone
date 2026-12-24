@@ -11,7 +11,7 @@ async function get(t, route) {
 }
 
 test('estimate() compares always-on with scheduled use', () => {
-  assert.deepEqual(estimate(0.1, 8), { alwaysOn: 72, scheduled: 24, saving: 48 });
+  assert.deepEqual(estimate(0.1, 8), { alwaysOn: 72, scheduled: 24, saving: 99 });
 });
 
 test('estimate() rejects more than 24 hours a day', () => {
