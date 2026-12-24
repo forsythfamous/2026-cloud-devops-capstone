@@ -117,3 +117,37 @@ Three cases are described in [Troubleshooting](troubleshooting.md).
 - **Busy local port.** Port 8080 answered, but from another container. Reading the `docker run` error and `docker ps` showed the reason. Lesson: check which program is answering before changing the code.
 - **Application inside a subfolder.** The source is in `app/`, but the guide's workflow runs `npm` in the repository root. The workflow sets the working folder and the lock file path, and the Dockerfile copies from `app/`. Lesson: check the paths when adapting an example.
 - **Knowing when a deployment is finished.** In the first automatic deployment, the first check still returned the old commit. The next check returned the new one. Lesson: an accepted deployment is not a finished deployment.
+
+## 13. Year-end reflection
+
+**1. What are the five most important technical skills you developed in 2026?**
+
+- **Building container images:** I moved a [quiz app](https://github.com/forsythfamous/do-you-really-know-forsyth) from a 759 MB image to a 219 MB one that does not run as root. Its scans went to zero critical and high findings.
+- **CI/CD with GitHub Actions:** the pipeline in this capstone tests, publishes, deploys and checks the live commit.
+- **Container registries:** I published one image to Docker Hub, Azure and AWS with the same digest in each.
+- **Monitoring:** in [MonitorIt](https://github.com/forsythfamous/monitorit) I used Log Analytics, KQL queries and an email alert on an Azure app.
+- **Git teamwork:** I worked with branches and pull requests, and opened a feature pull request to the open-source Argo Rollouts project.
+
+**2. Which practical project or lab challenged you the most, and why?**
+
+The quiz app image. It took over 10 seconds to stop and was then killed, because the app did not handle the stop signal. I had to understand how a process behaves inside a container. After the fix it stopped in 0.2 seconds.
+
+**3. Which Cloud or DevOps concept do you understand better now than at the beginning of the year?**
+
+A successful deployment request does not prove that the new version is live. The app has to report its commit, and the pipeline has to compare it.
+
+**4. Which area do you still find challenging?**
+
+Docker layer caching and `.dockerignore` rules, and explaining my technical decisions clearly without notes.
+
+**5. How confident are you in independently building, testing and deploying a cloud-based application?**
+
+Quite confident, especially with AI tools and models as assistance. I used them in this challenge. The result is a pipeline that tests, publishes and deploys the app, and a live site that reports the exact commit it runs.
+
+**6. What would you like to achieve technically in 2027?**
+
+Run Terraform and Kubernetes in real environments, and be able to explain and repair what I build.
+
+**7. What practical project would you like to build next?**
+
+Deploy my [Azure hub-spoke Terraform design](https://github.com/forsythfamous/azure-hub-spoke) to a real subscription, check it, and then remove it to control the cost.
