@@ -57,3 +57,34 @@ jobs:
           tags: |
             ${{ steps.name.outputs.image }}:${{ github.sha }}
             ${{ steps.name.outputs.image }}:latest
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: render-deploy
+      cancel-in-progress: false
+    env:
+      HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      SERVICE_URL: ${{ vars.RENDER_SERVICE_URL }}
+      IMAGE: ${{ needs.publish.outputs.image }}:${{ github.sha }}
+    steps:
+      - name: Check configuration
+        run: |
+          [ -n "$HOOK" ] || { echo "::error::Secret RENDER_DEPLOY_HOOK_URL is missing"; exit 1; }
+          [ -n "$SERVICE_URL" ] || { echo "::error::Variable RENDER_SERVICE_URL is missing"; exit 1; }
+      - name: Trigger Render deploy of this exact image
+        run: |
+          ENCODED=$(jq -rn --arg v "$IMAGE" '$v|@uri')
+          curl --fail --silent --show-error --request POST "${HOOK}&imgURL=${ENCODED}"
+      - name: Wait until this commit is live
+        run: |
+          for i in $(seq 1 30); do
+            live=$(curl --silent --max-time 30 "$SERVICE_URL/version" || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then echo "Verified: $live"; exit 0; fi
+            echo "Attempt $i/30: live=${live:-no response}"; sleep 20
+          done
+          echo "::error::Commit $GITHUB_SHA did not go live"; exit 1
+      - name: Health check
+        run: curl --fail --silent --show-error "$SERVICE_URL/health"
